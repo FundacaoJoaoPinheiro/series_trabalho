@@ -350,11 +350,11 @@ bm_arq <- file.path(RAIZ, "outputs", "benchmark_mg.csv")
 if (file.exists(bm_arq)) {
   bm <- read.csv(bm_arq, stringsAsFactors = FALSE)
   g <- function(i, col) bm[[col]][bm$ind == i]
-  conf("benchmark: diferenca relativa, desocupados", -1.45, g("desocupados", "dif_rel"), 0.01)
-  conf("benchmark: diferenca relativa, ocupados",    -1.56, g("ocupados", "dif_rel"), 0.01)
-  conf("benchmark: diferenca relativa, taxa",        -0.20, g("taxa", "dif_rel"), 0.01)
+  conf("benchmark: diferenca relativa, desocupados", -1.42, g("desocupados", "dif_rel"), 0.01)
+  conf("benchmark: diferenca relativa, ocupados",    -1.55, g("ocupados", "dif_rel"), 0.01)
+  conf("benchmark: diferenca relativa, taxa",        -0.18, g("taxa", "dif_rel"), 0.01)
   conf("benchmark: trimestres compativeis, desocupados", 44, g("desocupados", "dentro"), 0)
-  conf("benchmark: trimestres compativeis, ocupados",    28, g("ocupados", "dentro"), 0)
+  conf("benchmark: trimestres compativeis, ocupados",    29, g("ocupados", "dentro"), 0)
   conf("benchmark: trimestres compativeis, taxa",        44, g("taxa", "dentro"), 0)
 } else {
   cat("  [pulado] outputs/benchmark_mg.csv ausente -- rode o 46_benchmark_mg.R\n")

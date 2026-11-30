@@ -79,6 +79,14 @@ identifica <- function(ind) {
   rho <- fac_mg(ind)[-1]
   i0 <- log(pmax(c(var(diff(s$y)), var(diff(diff(s$y)))/4, 1e-6, 1e-6), 1e-8))
   cds <- candidatos(rho)
+  ## SO OS CANDIDATOS DO ARTIGO (Secao 3.1): AR(1)-AR(4), MA(1)-MA(4), ARMA(1,1).
+  ## A primeira versao (20/11) deixava o ruido branco na disputa. Sem parametro,
+  ## ele vence pela parcimonia sempre que passa no Ljung-Box -- e no agregado
+  ## estadual passa por falta de poder (o erro amostral e pequeno perto do
+  ## sinal), embora a FAC dos pseudo-erros de MG no lag 1 seja 0,29 / 0,60 /
+  ## 0,28, da mesma ordem dos estratos. Corrigido em 30/11/2026.
+  cds <- cds[intersect(names(cds), c(sprintf("AR(%d)", 1:4), sprintf("MA(%d)", 1:4),
+                                     "ARMA(1,1)"))]
   res <- list()
   for (nm in names(cds)) {
     c0 <- cds[[nm]]
