@@ -73,7 +73,7 @@ tex_h <- c(
   "\\caption{Hiperpar\u00e2metros estimados - modelos univariado e multivariado}",
   "\\label{tab:hiper}",
   "\\adjustbox{max width=\\linewidth}{%", "\\renewcommand{\\arraystretch}{0.85}",
-  "\\begin{tabular}{llccc}", "\\toprule",
+  "\\begin{tabular}{llcrr}", "\\toprule",
   paste0("& \\multicolumn{2}{c}{Erro amostral \\(\\tilde{e}_t\\)} & ",
          "\\multicolumn{2}{c}{Inclina\u00e7\u00e3o: \\(\\hat{\\sigma}_R^2\\)} \\\\"),
   "\\cmidrule(lr){2-3} \\cmidrule(lr){4-5}",

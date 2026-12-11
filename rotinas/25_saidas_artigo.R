@@ -228,7 +228,13 @@ tab_corr <- function(d, ind) {
   ## não é singular até a precisão da máquina.
   efet <- sum(ev >= 0.01 * max(ev))
   linhas <- sapply(1:P, function(i) {
-    cel <- sapply(1:P, function(j) if (j < i) fmt(C[i, j], 4) else if (j == i) "1" else "")
+    ## 3 casas, e nao 4 (Denise, 03/12/2026, itens 30 e 38): nas correlacoes a
+    ## quarta casa nao distingue nada -- os valores vao de 0,17 a 0,99 e 3 casas
+    ## ja separam 0,988 de 0,991. A tabela dos HIPERPARAMETROS fica com 4 de
+    ## proposito: aquela coluna vai de 0,0001 a 401,55, e a 3 casas os estratos
+    ## de variancia quase nula (Triangulo, Vale do Rio Doce) sairiam como 0,000,
+    ## contradizendo o texto que os discute. Ver fmt_hp.
+    cel <- sapply(1:P, function(j) if (j < i) fmt(C[i, j], 3) else if (j == i) "1" else "")
     sprintf("%s & %s \\\\", ROT_BOX[i], paste(cel, collapse = " & "))
   })
   ev_txt <- paste(fmt(ev[ev > 1e-3], 3), collapse = "; ")
@@ -240,7 +246,7 @@ tab_corr <- function(d, ind) {
     sprintf("\\label{tab:matriz_correlacao_%s}", SUFIXO[ind]), "",
     "\\renewcommand{\\arraystretch}{0.8}", "",
     "\\adjustbox{max width=\\linewidth}{%",
-    "\\begin{tabular}{@{}p{2.8cm}*{8}{c}@{}}", "\\toprule",
+    "\\begin{tabular}{@{}p{2.8cm}*{8}{r}@{}}", "\\toprule",
     paste0("\\textbf{Estrato Geográfico} & ",
            paste(sprintf("\\textbf{%d}", 1:P), collapse = " & "), " \\\\"),
     "\\midrule", linhas, "\\bottomrule", "\\end{tabular}%", "}", "",
@@ -250,7 +256,7 @@ tab_corr <- function(d, ind) {
                    if (n_peq == 0) "" else sprintf(" e %s inferior%s a \\(10^{-3}\\)",
                      if (n_peq == 1) "1 valor" else paste(n_peq, "valores"),
                      if (n_peq == 1) "" else "es")),
-           sprintf("posto efetivo %d (autovalores com ao menos 1\\%% do maior).}", efet)),
+           sprintf("posto efetivo %d (autovalores com pelo menos 1\\%% do valor do maior).}", efet)),
     "\\end{table}")
 }
 

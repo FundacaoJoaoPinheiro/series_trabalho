@@ -142,9 +142,12 @@ mc  <- function(a, b) paste0(B, "makecell{", a, " ", B, B, " ", b, "}")
 
 ## sem a coluna da cidade-polo (decisao do Caio em 10/11/2026: com nove colunas a
 ## tabela nao cabia em footnotesize); o rotulo longo do Colar quebra em duas linhas
-rot_tab <- sub("^02 - Colar e Entorno Metropolitano de BH$",
-               paste0(B, "makecell[l]{02 - Colar e Entorno", B, B, "Metropolitano de BH}"),
-               tab$regiao)
+## NAO usar sub() aqui: o R trata as barras do texto de substituicao como
+## escapes, de modo que "\makecell" saia como "makecell" e "\\M" como "\M",
+## quebrando o comando no .tex gerado. Atribuicao direta, sem regex (11/12/2026).
+rot_tab <- tab$regiao
+rot_tab[rot_tab == "02 - Colar e Entorno Metropolitano de BH"] <-
+  paste0(B, "makecell[l]{02 - Colar e Entorno", B, B, "Metropolitano de BH}")
 linhas <- with(tab, sprintf("%s & %s & %s & %s & %s & %s & %s (%s) & %s %s",
   rot_tab, n_mun,
   fmt(populacao_mil / 1000, 2), fmt(part_ocup_mg), fmt(rendimento_medio, 0),
@@ -166,12 +169,12 @@ tex <- c(
   paste0(B, "adjustbox{max width=", B, "linewidth}{%"),
   paste0(B, "begin{tabular}{lrrrrrlr}"), paste0(B, "toprule"),
   paste0(paste(
-    bf("Estrato Geogr\u00e1fico"), bf("Mun."),
+    bf("Estrato Geogr\u00e1fico"), bf(mc("N\u00famero de", "munic\u00edpios")),
     bf(mc("Popula\u00e7\u00e3o", paste0("(milh\u00f5es)"))),
     bf(mc("Ocupa\u00e7\u00e3o", paste0("(", pc, " de MG)"))),
     bf(mc("Rendimento", paste0("(R", B, "$)"))),
-    bf(mc("Desocupa\u00e7\u00e3o", paste0("(", pc, ")"))),
-    bf(mc("Atividade predom.", paste0("(", pc, " do VAB)"))),
+    bf(mc("Taxa de", paste0("desocupa\u00e7\u00e3o (", pc, ")"))),
+    bf(mc("Atividade predominante", paste0("(", pc, " do VAB)"))),
     bf(mc("CV", paste0("(", pc, ")"))), sep = " & "), " ", B, B),
   paste0(B, "midrule"), linhas, paste0(B, "bottomrule"),
   paste0(B, "end{tabular}%"), "}",
@@ -181,7 +184,10 @@ tex <- c(
          "Cont\u00ednua (m\u00e9dia de 2024) e PIB dos Munic\u00edpios (", ANO_VAB,
          "). Nota: CV \u00e9 o coeficiente de varia\u00e7\u00e3o ",
          "m\u00e9dio da estimativa direta do total de ocupados, do 1\u00ba ",
-         "trimestre de 2014 ao 4\u00ba trimestre de 2024.}"),
+         "trimestre de 2014 ao 4\u00ba trimestre de 2024. Rendimento ",
+         "\u00e9 o rendimento m\u00e9dio mensal habitual de todos os ",
+         "trabalhos das pessoas ocupadas, n\u00e3o o rendimento ",
+         "domiciliar per capita.}"),
   paste0(B, "end{table}"))
 arq <- file.path(DIR, "tabperfil.tex")
 con <- file(arq, open = "wb"); writeLines(tex, con, useBytes = TRUE); close(con)

@@ -43,7 +43,8 @@ r10  <- setdiff(names(b10), "11 - Minas Gerais")
 d2   <- ordena(longo(b10, r10, "CV.desocupados"), r10)
 stopifnot(!any(grepl("Mata de Minas", levels(d2$grupo))), "07-Zona da Mata" %in% levels(d2$grupo))
 g2 <- grafico_linha(d2, titulo = NULL, subtitulo = NULL, fonte = NULL,
-                    ylab = "Coeficiente de variação (%)", hlines = c(15, 30))
+                    ylab = "Coeficiente de variação (%)", hlines = c(15, 30)) +
+  ggplot2::labs(x = "Período")
 ggsave(file.path(SAIDA, "Coeficientes de variação - 10 estratos.png"), g2,
        width = 10, height = 5.6, dpi = 135, bg = "white")
 
